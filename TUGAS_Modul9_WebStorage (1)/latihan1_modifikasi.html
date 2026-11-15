@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Storage - Latihan 1 Modifikasi</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 60px 20px;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70vh;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 520px;
+      width: 100%;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      text-align: center;
+      border-top: 5px solid #6ab446;
+    }
+    h1 {
+      color: #2c3e50;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 1.85rem;
+    }
+    .subtitle {
+      color: #7f8c8d;
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-set {
+      background-color: #6ab446;
+      color: white;
+    }
+    .btn-set:hover {
+      background-color: #589b37;
+      transform: translateY(-2px);
+    }
+    .btn-del {
+      background-color: #e74c3c;
+      color: white;
+    }
+    .btn-del:hover {
+      background-color: #c0392b;
+      transform: translateY(-2px);
+    }
+    .storage-info {
+      margin-top: 30px;
+      padding: 14px;
+      background: #f8f9fa;
+      border: 1px dashed #ced4da;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #495057;
+      text-align: left;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="namaDisplay">Selamat Datang, Member!</h1>
+    <p class="subtitle">Praktikum Web Storage (localStorage) – PTIK UNS</p>
+
+    <div class="btn-group">
+      <button class="btn-set" onclick="gantiNama(event)">Masukkan / Ubah Nama</button>
+      <button class="btn-del" id="btnHapus" onclick="hapusNama(event)">Hapus Nama</button>
+    </div>
+
+    <div class="storage-info" id="statusStorage">
+      <strong>Status localStorage:</strong> <span id="storageValue">Kunci 'nama' belum ada</span>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    const namaMember = document.getElementById('namaDisplay');
+    const storageValue = document.getElementById('storageValue');
+    const btnHapus = document.getElementById('btnHapus');
+
+    // Fungsi membaca & menampilkan data dari localStorage saat halaman dimuat
+    function muatData() {
+      const namaTersimpan = localStorage.getItem('nama');
+      if (namaTersimpan && namaTersimpan.trim() !== "") {
+        namaMember.innerHTML = 'Halo, ' + namaTersimpan + '!';
+        storageValue.innerHTML = `<span class="badge">Tersimpan</span> key: <code>nama</code> | value: <strong>"${namaTersimpan}"</strong>`;
+        btnHapus.style.display = 'inline-block';
+      } else {
+        namaMember.innerHTML = 'Selamat Datang, Member!';
+        storageValue.innerHTML = '<em>Kunci "nama" kosong / belum disimpan</em>';
+        btnHapus.style.display = 'none';
+      }
+    }
+
+    // Fungsi menyimpan nama ke localStorage
+    function gantiNama(e) {
+      if (e) e.preventDefault();
+      let inputNama = prompt('Masukkan nama Anda:');
+      if (inputNama !== null) {
+        if (inputNama.trim() !== "") {
+          localStorage.setItem('nama', inputNama.trim());
+          muatData();
+        } else {
+          alert('Nama tidak boleh kosong!');
+        }
+      }
+    }
+
+    // Fungsi menghapus nama dari localStorage
+    function hapusNama(e) {
+      if (e) e.preventDefault();
+      if (confirm('Apakah Anda yakin ingin menghapus nama member dari localStorage?')) {
+        localStorage.removeItem('nama');
+        muatData();
+      }
+    }
+
+    // Jalankan pengecekan saat dokumen selesai dimuat
+    document.addEventListener('DOMContentLoaded', muatData);
+    muatData();
+  </script>
+</body>
+</html>
